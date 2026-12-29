@@ -249,6 +249,11 @@ class TextTools:
                     source_line = source_line[0:replace_index] + source_line[replace_index:].replace(orig,not_reversed)
                 else:
                     source_line = source_line.replace(orig, not_reversed)
+                if self.is_captions:
+                    speaker = translated_line.get('speaker')
+                    original_speaker = translated_line.get('original_speaker')
+                    if original_speaker and speaker:
+                        source_line = source_line.replace(original_speaker, speaker)
                 if self.filters:
                     for filter in self.filters:
                         source_line = source_line.replace(filter, "")

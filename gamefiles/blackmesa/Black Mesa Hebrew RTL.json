@@ -1,6 +1,6 @@
 {
   "shortname": "blackmesa",
-  "version": "0.9.3",
+  "version": "1.0.0",
   "game": "Black Mesa",
   "gameguid": "c9ff75f0-d7ca-43d3-bf3d-94fa0514be49",
   "basegame": "bms",
@@ -16,26 +16,36 @@
     {"name": "clientscheme","folder":"resource","localized": false,"override": false,"is_on_vpk": true, "translation_sheet": "clientscheme_RTL","extension": "res","is_captions": false},
     {"name": "closecaption","folder":"resource","localized": true,"override": false,"is_on_vpk": true, "translation_sheet": "closecaption","extension": "txt","dest_extension":"dat","is_captions": true,
       "encoding": "utf-16"}
-    ,{"name": "bms","folder":"resource","localized": true,"override": false,"is_on_vpk": true, "translation_sheet": "bms","extension": "txt","is_captions": false,
+    ,{"name": "bms","folder":"resource","localized": true,"override": true,"is_on_vpk": true, "translation_sheet": "bms","extension": "txt","is_captions": false,
       "encoding": "utf-16", "insert_newlines":  false}
     ,{"name": "blackmesa","folder":"campaigns","localized": false,"override": false,"is_on_vpk": true, "translation_sheet": "blackmesa","extension": "json","is_captions": false,
       "encoding": "utf-8"}
-    ,{"name": "routeview-index","folder":"ui","localized": false,"override": false,"is_on_vpk": true, "translation_sheet": "routeview-index","extension": "qml","is_captions": false,
+    ,{"name": "routeview-index","folder":"ui/themes/default","localized": false,"override": false,"is_on_vpk": true, "translation_sheet": "routeview-index","extension": "qml","is_captions": false,
       "encoding": "utf-8"}
-    ,{"name": "routeview-loadgame","folder":"ui","localized": false,"override": false,"is_on_vpk": true, "translation_sheet": "routeview-loadgame","extension": "qml","is_captions": false,
+    ,{"name": "routeview-loadgame","folder":"ui/themes/default","localized": false,"override": false,"is_on_vpk": true, "translation_sheet": "routeview-loadgame","extension": "qml","is_captions": false,
       "encoding": "utf-8"}
-    ,{"name": "routeview-savegame","folder":"ui","localized": false,"override": false,"is_on_vpk": true, "translation_sheet": "routeview-savegame","extension": "qml","is_captions": false,
+    ,{"name": "routeview-savegame","folder":"ui/themes/default","localized": false,"override": false,"is_on_vpk": true, "translation_sheet": "routeview-savegame","extension": "qml","is_captions": false,
       "encoding": "utf-8"}
-    ,{"name": "routeview-newgame","folder":"ui","localized": false,"override": false,"is_on_vpk": true, "translation_sheet": "routeview-newgame","extension": "qml","is_captions": false,
+    ,{"name": "routeview-newgame","folder":"ui/themes/default","localized": false,"override": false,"is_on_vpk": true, "translation_sheet": "routeview-newgame","extension": "qml","is_captions": false,
       "encoding": "utf-8"}
-    ,{"name": "theme","folder":"ui","localized": false,"override": false,"is_on_vpk": true, "translation_sheet": "theme","extension": "qml","is_captions": false,
+    ,{"name": "theme","folder":"ui/themes/default","localized": false,"override": false,"is_on_vpk": true, "translation_sheet": "theme","extension": "qml","is_captions": false,
       "encoding": "utf-8"}
-    ,{"name": "crowbarcollective","folder":"resource","localized": true,"override": false,"is_on_vpk": true, "translation_sheet": "crowbarcollective","extension": "txt","is_captions": false,
-      "encoding": "utf-16"}    ,
-
-    {"name": "credits","folder":"scripts","localized": false,"override": false,"is_on_vpk": true, "translation_sheet": "credits","extension": "txt","is_captions": false,
+    ,{"name": "component-footer","folder":"ui/themes/default","localized": false,"override": false,"is_on_vpk": true, "translation_sheet": "component-footer","extension": "qml","is_captions": false,
+      "encoding": "utf-8"}
+    ,{"name": "component-carousel-item-newgame","folder":"ui/themes/default","localized": false,"override": false,"is_on_vpk": true, "translation_sheet": "component-carousel-item-newgame","extension": "qml","is_captions": false,
+      "encoding": "utf-8"}
+    ,{"name": "routeview-customgame","folder":"ui/themes/default","localized": false,"override": false,"is_on_vpk": true, "translation_sheet": "routeview-customgame","extension": "qml","is_captions": false,
+      "encoding": "utf-8"}
+    ,{"name": "crowbarcollective","folder":"resource","localized": true,"override": true,"is_on_vpk": true, "translation_sheet": "crowbarcollective","extension": "txt","is_captions": false,
+      "encoding": "utf-16"}
+    ,{"name": "gameui","folder":"resource","localized": true,"override": true,"is_on_vpk": true, "translation_sheet": "gameui","extension": "txt","is_captions": false,
+      "encoding": "utf-16", "insert_newlines":  false}
+    ,{"name": "bootup","folder":"resource","localized": true,"override": true,"is_on_vpk": true, "translation_sheet": "bootup","extension": "txt","is_captions": false,
+      "encoding": "utf-16", "insert_newlines":  false}
+    ,{"name": "credits","folder":"ui/themes/default","localized": false,"override": false,"is_on_vpk": true, "translation_sheet": "credits_json","extension": "json","is_captions": false,
       "encoding": "utf-8","insert_newlines":  false}
   ],
 
-  "additional_folders":["materials"]
+  "additional_folders":["materials","media"],
+  "additional_configuration": "bind \"z\" \"toggle fov_desired 30 90\""
 }
