@@ -1,7 +1,39 @@
 import csv
 import re
+from unicodedata import bidirectional
+
 import arabic_reshaper
 from bidi.algorithm import get_display
+
+# Ligatures can merge several marked letters into a single base.
+_marked_arabic = arabic_reshaper.ArabicReshaper(configuration={
+    'delete_harakat': False,
+    'shift_harakat_position': False,
+    'support_ligatures': False,
+})
+
+
+def _rtl_mark(char):
+    return '\u0591' <= char <= '\u08ff' and bidirectional(char) == 'NSM'
+
+
+def _text_width(text):
+    return sum(not _rtl_mark(char) for char in text)
+
+
+def _display_word(word):
+    # python-bidi reverses the code points of an RTL run. Restore each
+    # base and its preceding reversed marks to their original order.
+    chars = list(get_display(word))
+    start = 0
+    for index, char in enumerate(chars):
+        if _rtl_mark(char):
+            continue
+        if start < index and bidirectional(char) in ('R', 'AL'):
+            chars[start:index + 1] = reversed(chars[start:index + 1])
+        start = index + 1
+    return ''.join(chars)
+
 
 # english and digits are written left to right, but punctuation is moved to comply
 # with RTL language
@@ -95,7 +127,13 @@ class TextTools:
             is_phrase = True
             if space_within_phrases:
                 caption = caption.replace('"', '')
-        if language == "uarabic":
+        if language == "uarabic" and any(map(_rtl_mark, caption)):
+            array = [
+                _marked_arabic.reshape(word) if any(map(_rtl_mark, word))
+                else arabic_reshaper.reshape(word)
+                for word in caption.split()
+            ]
+        elif language == "uarabic":
             reshaped_text = arabic_reshaper.reshape(caption)
             array = reshaped_text.split()
         else:
@@ -116,15 +154,15 @@ class TextTools:
             shortword = re.sub("(<[a-zA-Z0-9:,.]*>)", "", word)
             if shortword != "" and word != seperator:
                 if shortword != word:
-                    newshortword = get_display(shortword)
+                    newshortword = _display_word(shortword)
                     word = word.replace(shortword, newshortword)
                 elif is_digit_or_english_with_punctuation(word):
                     word = 'א' + word + 'א'
                     word = get_display(word)
                     word = word.replace('א','')
                 else:
-                    word = get_display(word)
-                counter += len(shortword) + 1
+                    word = _display_word(word)
+                counter += _text_width(shortword) + 1
             # italicize logic - we wrap each word in italic tags from the moment an italic appears until it doesn't
             if basic_formatting and language == "uarabic":
                 if word == "<I>":
@@ -214,7 +252,7 @@ class TextTools:
             if total_chars is not None:
                 line_no_tags = re.sub("(<[a-zA-Z0-9:,.]*>)","",line)
 
-                fill_count = (total_chars - len(line_no_tags))
+                fill_count = (total_chars - _text_width(line_no_tags))
                 fill = "".zfill(fill_count).replace("0", " ")
             result += time_text + fill   + line + line_seperator
         result = prefix + result
