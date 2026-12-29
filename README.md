@@ -1,12 +1,13 @@
 # poRTL
 Source engine translation framework with support for right-to-left languages.
 
-Currently, Portal, The Stanley Parable (2013) and Black Mesa Arabic are supported.
-No current working branch, let's give it some rest. If you want 
-to start working on a new game, checkout master and then create a new one out of it. 
-Portal 2 is working in master.
+Currently, Portal, Portal 2 Arabic and Hebrew, The Stanley Parable (2013) and Black Mesa Arabic and Hebrew are supported.
+Barring additional changes following the BMS Hebrew release, this repo will not be maintained anymore.
+Thanks to anyone who supported this. 
+
+Black Mesa Hebrew is working in master, all others are untested in master. You can try the release branches, 
+but these may no longer work because of changes to the base game.
 Portal is currently working in feat-portal-folder-picker (and the portal release branches),
-Stanley is working in its release branch, untested in feat-black-mesa.
 Snapshot branch for latest Portal release is [portal-0.9.1](https://github.com/sigmagamma/portl/tree/portal-0.9.1)
 Snapshot branch for latest Stanley release is [stanley-0.9.2](https://github.com/sigmagamma/portl/tree/stanley-0.9.2)
 see https://github.com/sigmagamma/portl/issues/6 for details on other games.
@@ -29,6 +30,11 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=2850801993
 
 Release notes for Black Mesa in Arabic:
 https://docs.google.com/document/d/1Yyc_eQwug51asbru8EZ4m6JrIgBErdMdJhBaW--I6kQ/edit?usp=sharing
+
+Black Mesa Hebrew:
+https://steamcommunity.com/sharedfiles/filedetails/?id=3863771569
+
+
 
 ## What this does
 * The program takes translation files and text files for Source games and generates content for the relevant language,
