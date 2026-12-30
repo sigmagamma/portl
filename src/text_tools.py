@@ -30,6 +30,20 @@ def anchor_not_reversed_punctuation(text, language='hebrew'):
         text,
     )
 
+def build_upsert_affixes(upsert):
+    """Build unreversed KeyValues prefix/suffix strings for an upsert row."""
+    speaker = upsert.get('speaker')
+    suffix = upsert.get('suffix')
+    extra_prefix = ""
+    extra_suffix = ""
+    if speaker:
+        extra_prefix = '\t\t"' + speaker + '"\t\t"'
+        extra_suffix = '"'
+    if suffix:
+        extra_suffix += '\t\t"' + suffix + '"'
+    return extra_prefix, extra_suffix
+
+
 # converts translation into a numbered dictionary
 def read_translation_from_csv(csv_path,gender,store,gameos):
     translated_lines = {}
@@ -349,14 +363,7 @@ class TextTools:
                             upsert = upserts[0]
                             line_text = upsert.get('linetext')
                             if line_text == source_line_stripped:
-                                #TODO for black mesa, the default extra suffix is "", or '\t\t"'+extra_suffix +'"' if it's filled
-                                extra_prefix = upsert.get('speaker')
-                                extra_suffix = ""
-                                if extra_prefix == None:
-                                    extra_prefix = ""
-                                else:
-                                    extra_prefix = '\t\t"'+extra_prefix +'"\t\t"'
-                                    extra_suffix = '"'
+                                extra_prefix, extra_suffix = build_upsert_affixes(upsert)
 
                                 upsert_line = self.handle_line(upsert,source_line_stripped,extra_prefix=extra_prefix,extra_suffix=extra_suffix)
 
