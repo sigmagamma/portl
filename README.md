@@ -198,6 +198,7 @@ Configuration grew a lot in portal 2,
 * os - sort of deprecated, but keep as WIN in any case
 * vpk_file_name - should be the dir file in the basegame folder. Just the filename.
 * vpk_folders - this tells the program where to build the target VPKs and from what. null target_folder means this will be created in the mod folder.
+* sdk_captioncompiler - Optional path to an installed Source SDK caption compiler, for example `"sdk_captioncompiler": "C:/Steam/steamapps/common/SourceSDK/bin/source2009/bin/captioncompiler.exe"`. For Source 2009, copy the SDK's `config` folder into `bin/source2009/bin` first. Use this option without the compiler_game, DLC or P2CE compiler settings. Patch creation runs the compiler from the target game's base folder, staging the text and compiled files in its `resource` folder. Existing files at those paths stop the operation to prevent overwriting them. Installing a prepared patch does not require the SDK.
 * compiler_game_service_path - If the game has no caption compiler, then this is the steam path under which the main game folder is found
 * compiler_game - name of the main folder for the compiler
 * compiler_game_path - additional path after the steam folder and into the basegame folder, such as \\Black Mesa\\bms

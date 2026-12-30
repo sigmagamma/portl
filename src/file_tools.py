@@ -120,6 +120,10 @@ class FileTools:
                         self.compiler_basegame_path = self.basegame_path
                         self.compiler_main_folder = self.main_folder
                     self.p2ce_compiler = data.get('p2ce_compiler')
+                    self.sdk_captioncompiler = data.get('sdk_captioncompiler')
+                    if self.sdk_captioncompiler and (self.p2ce_compiler or data.get('dlc_compiler')
+                                                     or compiler_game_service_path is not None):
+                        raise ValueError("Choose only one caption compiler configuration")
                     self.compiler_path = self.get_compiler_path()
                     # self.english_captions_text_path = data.get('english_captions_text_path')
                     # if self.english_captions_text_path is None:
@@ -410,10 +414,21 @@ class FileTools:
         return self.compiler_game_parent_path + self.compiler_basegame_path + "\\resource"
 
     def get_compiler_path(self):
+        if self.sdk_captioncompiler:
+            return os.path.abspath(self.sdk_captioncompiler)
         if self.p2ce_compiler:
             return self.p2ce_compiler
         return self.compiler_game_parent_path + \
                "\{}\\bin\captioncompiler.exe".format(self.compiler_main_folder)
+
+    def check_sdk_compiler(self, file_data):
+        if not os.path.isfile(self.compiler_path):
+            raise FileNotFoundError(self.compiler_path)
+        # The SDK writes next to the source in the target game's resource folder.
+        for filename in (self.get_to_compile_text_path(file_data),
+                         self.get_compiled_captions_path(file_data)):
+            if os.path.exists(filename):
+                raise FileExistsError(filename)
 
     ## Close Captions logic
 
@@ -561,6 +576,8 @@ class FileTools:
         extension = file_data.get('extension')
         is_captions = file_data.get('is_captions')
         dest_extension = file_data.get('dest_extension')
+        if dest_extension and self.sdk_captioncompiler:
+            self.check_sdk_compiler(file_data)
         insert_newlines = file_data.get('insert_newlines')
         vpk_relative_path = file_data.get('vpk_relative_path')
         local_parent_source_folder = file_data.get('local_parent_source_folder')
@@ -632,6 +649,9 @@ class FileTools:
                     shell=True,
                     check=True
                 )
+            elif self.sdk_captioncompiler:
+                subprocess.run([self.compiler_path, os.path.abspath(from_compile_text_path)],
+                               cwd=self.get_full_basegame_path(), check=True)
             elif self.dlc_compiler:
                 dlc_folder, dlc_number = self.search_dlc_folders()
                 subprocess.check_output([self.compiler_path, from_compile_text_path,"-d",str(dlc_number)], cwd=self.get_compiler_resource_folder())
